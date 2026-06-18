@@ -1,15 +1,31 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import { useColorScheme } from 'react-native';
+import * as NavigationBar from "expo-navigation-bar";
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
+// استيراد حاوية التوست الرئيسية
+import Toast from "react-native-toast-message";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+export default function RootLayout() {
+  useEffect(() => {
+    async function setup() {
+      // إخفاء شريط التنقل السفلي الخاص بنظام الأندرويد
+      await NavigationBar.setVisibilityAsync("hidden");
+    }
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+    setup();
+  }, []);
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <>
+      <StatusBar style="dark" />
+
+      {/* إضافة screenOptions لإخفاء الهيدر الافتراضي عن جميع شاشات الستاك */}
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="index" />
+      </Stack>
+
+      {/* وضع حاوية التوست في نهاية الملف لتظهر كطبقة علوية فوق كل الشاشات */}
+      <Toast />
+    </>
   );
 }

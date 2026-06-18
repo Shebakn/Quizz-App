@@ -1,0 +1,58 @@
+import { Subject } from "@/types/subjects";
+
+export const subjectsData: Subject[] = [
+  {
+    id: "1",
+    title: "Science: Biology & Physics",
+    unitsCount: 12,
+    iconName: "flask",
+    iconPack: "FontAwesome5",
+    accentColor: "#3B91F4",
+    bgColor: "#E6F0FF",
+  },
+  {
+    id: "2",
+    title: "History: Ancient & Modern",
+    unitsCount: 8,
+    iconName: "earth",
+    iconPack: "MaterialCommunityIcons",
+    accentColor: "#FF9900",
+    bgColor: "#FFF3E0",
+  },
+  {
+    id: "3",
+    title: "English: Grammar & Vocab",
+    unitsCount: 15,
+    iconName: "book-open-page-variant",
+    iconPack: "MaterialCommunityIcons",
+    accentColor: "#3CD070",
+    bgColor: "#E8F5E9",
+  },
+  {
+    id: "4",
+    title: "Math: Algebra & Geometry",
+    unitsCount: 20,
+    iconName: "abacus",
+    iconPack: "MaterialCommunityIcons",
+    accentColor: "#FF5376",
+    bgColor: "#FFEBEE",
+  },
+  {
+    id: "5",
+    title: "Geography: Maps & Climates",
+    unitsCount: 10,
+    iconName: "map",
+    iconPack: "Feather",
+    accentColor: "#00C4DF",
+    bgColor: "#E0F7FA",
+  },
+  {
+    id: "6",
+    title: "Art & Design Foundations",
+    unitsCount: 14,
+    iconName: "palette",
+    iconPack: "FontAwesome5",
+    accentColor: "#BF5AF2",
+    bgColor: "#F3E5F5",
+  },
+];
